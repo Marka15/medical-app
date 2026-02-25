@@ -1,11 +1,17 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { ApplicationConfig } from '@angular/core';
+import { provideRouter, Routes } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http'; // <--- Додали
 
-import { routes } from './app.routes';
+import { LoginComponent } from './login/login';
+
+// Простий маршрут: показуємо Login одразу
+const routes: Routes = [
+  { path: '', component: LoginComponent }
+];
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideRouter(routes)
+    provideRouter(routes),
+    provideHttpClient() // <--- Підключили
   ]
 };
