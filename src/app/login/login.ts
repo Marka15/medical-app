@@ -1,15 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core'; // ДОДАНО: імпорт ChangeDetectorRef
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms'; // <--- Для простих форм (ngModel)
+import { FormsModule } from '@angular/forms'; 
 import { Router } from '@angular/router';
 import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule], // <--- Імпортуємо модуль форм
+  imports: [CommonModule, FormsModule], 
   templateUrl: './login.html',
   styleUrls: ['./login.scss']
+  
 })
 export class LoginComponent {
   username = '';
@@ -17,7 +18,11 @@ export class LoginComponent {
   loading = false;
   error = '';
 
-  constructor(private auth: AuthService, private router: Router) {}
+  constructor(
+    private auth: AuthService, 
+    private router: Router,
+    private cdr: ChangeDetectorRef 
+  ) {}
 
   onLogin() {
     this.loading = true;
@@ -26,13 +31,31 @@ export class LoginComponent {
     this.auth.login(this.username, this.password).subscribe({
       next: (user) => {
         this.loading = false;
-        alert(`Вітаю! Ви зайшли як: ${user.role}`);
-        // Тут пізніше зробимо перехід на інші сторінки
-        // this.router.navigate(['/admin']); 
+       
+        this.cdr.detectChanges();
+
+        switch(user.role){
+          case 'ADMIN':
+            this.router.navigate(['/admin']);
+            break;
+
+          case 'DOCTOR':
+            this.router.navigate(['/doctor']);
+            break;
+
+          case 'PATIENT':
+            this.router.navigate(['/patient']);
+            break;
+          default:
+            this.error = 'Роль користувача невідома';
+            this.cdr.detectChanges();
+          }
       },
-      error: () => {
+      error: (err) => {
+        console.error('Помилка:', err);
         this.loading = false;
         this.error = 'Невірний логін або пароль';
+        this.cdr.detectChanges();
       }
     });
   }

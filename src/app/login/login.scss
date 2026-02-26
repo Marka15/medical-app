@@ -1,0 +1,132 @@
+// Змінні кольорів для лікарняної теми
+$primary-green: #618250; ; // Спокійний зелений (Light Sea Green)
+$hover-green: #34482a;   // Темніший відтінок для наведення
+$bg-light-mint: #78a285; // Дуже світлий м'ятний для загального фону
+$text-dark: #2c3e50;     // Темно-сизо-сірий для тексту (приємніший за чорний)
+$border-color: #d1e5e0;  // Світло-зелений для рамок
+$error-red: #e74c3c;     // Червоний для помилок
+
+// Робимо так, щоб форма була по центру екрану
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; // На всю висоту екрану
+  background-color: $bg-light-mint; // Світлий медичний фон
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+// Сама біла картка входу
+.login-box {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  // Легка зеленувата тінь для об'єму
+  box-shadow: 0 10px 25px rgba(32, 178, 170, 0.15); 
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+
+  .medical-header {
+    margin-bottom: 30px;
+
+    .cross-icon {
+      font-size: 36px;
+      color: $primary-green;
+      font-weight: bold;
+      margin: 0 auto 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 60px;
+      height: 60px;
+      background: rgba($primary-green, 0.1); // Світлий круглий фон під хрестиком
+      border-radius: 50%;
+    }
+
+    h2 {
+      color: $text-dark;
+      margin: 0 0 5px 0;
+      font-size: 22px;
+    }
+
+    .subtitle {
+      color: #7f8c8d;
+      font-size: 14px;
+      margin: 0;
+    }
+  }
+
+  // Стилізація полів вводу
+  input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 15px;
+    border: 2px solid $border-color;
+    border-radius: 8px;
+    font-size: 16px;
+    color: $text-dark;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+
+    // Ефект, коли користувач клікає на поле
+    &:focus {
+      outline: none;
+      border-color: $primary-green;
+      box-shadow: 0 0 0 3px rgba($primary-green, 0.2); // Зелене світіння
+    }
+
+    // Якщо йде завантаження
+    &[disabled] {
+      background-color: #f9fcfb;
+      color: #a0b3b0;
+      cursor: not-allowed;
+    }
+  }
+
+  // Стилізація тексту помилки
+  .error-text {
+    color: $error-red;
+    font-size: 13px;
+    margin: -5px 0 15px 0;
+    text-align: left;
+    padding-left: 5px;
+    font-weight: 500;
+  }
+
+  // Стилізація кнопки
+  button {
+    width: 100%;
+    padding: 14px;
+    background-color: $primary-green;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-bottom: 20px;
+
+    // Ефект при наведенні мишки
+    &:hover:not([disabled]) {
+      background-color: $hover-green;
+    }
+
+    // Ефект при кліку
+    &:active:not([disabled]) {
+      transform: scale(0.98); // Легке зменшення кнопки при натисканні
+    }
+
+    // Кнопка під час перевірки
+    &[disabled] {
+      background-color: #a3d9d6; // Бляклий зелений
+      cursor: not-allowed;
+    }
+  }
+
+  small {
+    color: #8a9c99;
+    font-size: 13px;
+  }
+}

@@ -1,14 +1,23 @@
-<div class="login-box">
-  <h2>Вхід</h2>
-  
-  <input [(ngModel)]="username" placeholder="Логін" [disabled]="loading">
-  <input [(ngModel)]="password" type="password" placeholder="Пароль" [disabled]="loading">
-  
-  <p style="color: red" *ngIf="error">{{ error }}</p>
-  
-  <button (click)="onLogin()" [disabled]="loading">
-    {{ loading ? 'Перевірка...' : 'Увійти' }}
-  </button>
+<div class="login-wrapper">
+  <div class="login-box">
+    
+    <!-- Шапка з медичним логотипом -->
+    <div class="medical-header">
+      <div class="cross-icon">+</div>
+      <h2>Медична Система</h2>
+      <p class="subtitle">Вхід для персоналу</p>
+    </div>
+    
+    <input [(ngModel)]="username" placeholder="Логін" [disabled]="loading">
+    <input [(ngModel)]="password" type="password" placeholder="Пароль" [disabled]="loading">
+    
+    <!-- Помилка під інпутами -->
+    <p class="error-text" *ngIf="error">{{ error }}</p>
+    
+    <button (click)="onLogin()" [disabled]="loading">
+      {{ loading ? 'Перевірка...' : 'Увійти' }}
+    </button>
 
-  <small>Спробуй: admin / 123</small>
+    <small>Спробуй: admin / 123</small>
+  </div>
 </div>
